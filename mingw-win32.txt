@@ -1,0 +1,22 @@
+# MinGW cross-compilation for Windows 32-bit
+# Usage: meson setup build --cross-file mingw-win32.txt
+
+[binaries]
+c = 'i686-w64-mingw32-gcc'
+cpp = 'i686-w64-mingw32-g++'
+ar = 'i686-w64-mingw32-ar'
+strip = 'i686-w64-mingw32-strip'
+windres = 'i686-w64-mingw32-windres'
+rc = 'windres'
+pkg-config = 'i686-w64-mingw32-pkg-config'
+
+[properties]
+cpp_std = 'c++11'
+needs_exe_wrapper = true
+b_asneeded = false
+
+[host_machine]
+system = 'windows'
+cpu_family = 'x86'
+cpu = 'x86'
+endian = 'little'
